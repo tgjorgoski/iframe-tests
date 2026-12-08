@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Same-origin frame</title>
+    <script src="config.js"></script>
+    <script src="log.js"></script>
+    <style>
+      body { margin: 8px; font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #172b4d; }
+      label { display: block; margin: 10px 0 4px; font-weight: 600; font-size: 12px; }
+      input, select { font: inherit; padding: 6px; width: 240px; }
+      button { font: inherit; padding: 6px 12px; margin-top: 12px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h3>Space settings (same origin)</h3>
+    <label for="space-name">Space name</label>
+    <input id="space-name" value="PS Tech Comms" />
+    <label for="space-type">Space type</label>
+    <select id="space-type"><option>Team-managed</option><option>Company-managed</option></select>
+    <br />
+    <button onclick="testLog('same-origin: Save settings (name = ' + document.getElementById('space-name').value + ')')">Save settings</button>
+  </body>
+</html>

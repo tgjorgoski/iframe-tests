@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nested iframes (test)</title>
+    <script src="config.js"></script>
+    <script src="log.js"></script>
+    <style>
+      body { margin: 0; font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #172b4d; }
+      .page { padding: 20px; }
+      #outer { width: 900px; height: 560px; border: 6px solid #00875a; padding: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Nested iframes</h1>
+      <p><a href="index.html">All test pages</a> · Main site → app site → (widget site and app site again)</p>
+      <iframe id="outer" title="Dashboard (app site)"></iframe>
+    </div>
+    <script>
+      document.getElementById('outer').src = TEST_SITES.app + '/nested.html';
+    </script>
+  </body>
+</html>

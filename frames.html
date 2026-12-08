@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Iframes with borders, padding and scroll (test)</title>
+    <script src="config.js"></script>
+    <script src="log.js"></script>
+    <style>
+      body { margin: 0; font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #172b4d; }
+      .page { padding: 20px; }
+      .row { display: flex; gap: 24px; align-items: flex-start; }
+      h2 { font-size: 15px; margin: 0 0 6px; }
+      .note { color: #5e6c84; font-size: 12px; margin: 0 0 10px; }
+      #same { width: 420px; height: 320px; border: 12px solid #c1c7d0; padding: 18px; background: #fafbfc; }
+      #cross { width: 520px; height: 360px; border: 8px solid #6554c0; padding: 24px; background: #fafbfc; }
+      .offscreen-wrap { margin-top: 24px; }
+      #cross-low { width: 520px; height: 300px; border: 4px solid #ff991f; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Iframes</h1>
+      <p><a href="index.html">All test pages</a></p>
+      <div class="row">
+        <div>
+          <h2>Same-origin iframe</h2>
+          <p class="note">Thick border and padding around the frame.</p>
+          <iframe id="same" title="Same-origin settings" src="same-frame.html"></iframe>
+        </div>
+        <div>
+          <h2>Cross-origin iframe</h2>
+          <p class="note">Other site; border, padding and its own scroll. Has native alert and confirm.</p>
+          <iframe id="cross" title="Cross-origin form"></iframe>
+        </div>
+      </div>
+      <div class="offscreen-wrap" style="margin-top: 900px">
+        <h2>Cross-origin iframe far down the page</h2>
+        <p class="note">Starts below the fold; the agent has to scroll to it.</p>
+        <iframe id="cross-low" title="Cross-origin lower form"></iframe>
+      </div>
+    </div>
+    <script>
+      document.getElementById('cross').src = TEST_SITES.app + '/frames.html';
+      document.getElementById('cross-low').src = TEST_SITES.app + '/frames.html?lower';
+    </script>
+  </body>
+</html>

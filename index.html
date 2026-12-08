@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Iframe and covered-element test pages</title>
+    <script src="config.js"></script>
+    <script src="log.js"></script>
+    <style>
+      body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #172b4d; }
+      .page { max-width: 860px; margin: 0 auto; padding: 24px; }
+      .card { border: 1px solid #dfe1e6; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+      .card h2 { margin: 0 0 4px; font-size: 17px; }
+      .card ul { margin: 8px 0 0; padding-left: 20px; }
+      .card li { color: #42526e; }
+      code { background: #f4f5f7; padding: 1px 4px; border-radius: 3px; }
+      #sites { font-size: 12px; color: #5e6c84; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Test pages for the AI script editor</h1>
+      <p>Open a page in Studio and ask the AI editor to do one of the suggested steps. Every click, change and dialog answer, in any frame, is listed in the log panel at the bottom right, so you can see where a click really landed.</p>
+
+      <div class="card">
+        <h2><a href="okr.html">Jira look-alike with an OKR app</a></h2>
+        Main site page with a cross-origin app iframe (app site), like Jira with OKRs for Jira.
+        <ul>
+          <li>"Open OKRs for Jira from Apps in the sidebar" (Apps is under an invisible click layer)</li>
+          <li>"Accept the cookies" (the banner covers the app's toolbar)</li>
+          <li>"Expand O-1, then O-2, and show the progress of KR-2"</li>
+          <li>"Scroll the table right and show the Linked issues column"</li>
+          <li>"Show O-35 in the table" (far down, inside the iframe)</li>
+          <li>"Create an objective with Manual progress tracking, then cancel and confirm leaving"</li>
+          <li>"Choose Q1 2027 as the period" and "Export to CSV from the ⋮ menu"</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><a href="covers.html">Covered elements</a></h2>
+        Eight kinds of covers on one page, no iframes.
+        <ul>
+          <li>"Click Save draft" (empty layer: the click goes nowhere)</li>
+          <li>"Open project settings" (layer with the handler: should work)</li>
+          <li>"Click Publish" (pointer-events: none overlay: should work)</li>
+          <li>"Type an email address" (floating label over the input)</li>
+          <li>"Click Download report" (tooltip over part of it)</li>
+          <li>"Rename the space" (modal backdrop: close it first)</li>
+          <li>"Add a teammate" (wrapper covered by its own child)</li>
+          <li>"Click Archive" after scrolling it under the sticky header</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><a href="frames.html">Iframes with borders, padding and scroll</a></h2>
+        A same-origin iframe and two cross-origin ones (app site), one below the fold.
+        <ul>
+          <li>"Rename the space to Docs and save the settings" (same origin)</li>
+          <li>"Create a Slack rule called Blockers, also on weekends, and save it" (cross origin)</li>
+          <li>"Set the volume to 7"</li>
+          <li>"Delete the rule" (native confirm inside the cross-origin frame)</li>
+          <li>"Test the rule" (native alert inside the cross-origin frame)</li>
+          <li>"Open Advanced options" (needs a scroll inside the frame)</li>
+          <li>"Save a rule in Escalation rules" (frame far down the page)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><a href="nested.html">Nested iframes</a></h2>
+        Main site → app site → widget site, and app site → app site.
+        <ul>
+          <li>"Show the details for Struga" (two levels deep, three sites)</li>
+          <li>"Switch the units to Fahrenheit"</li>
+          <li>"Open Weather alerts" (a badge covers its corner)</li>
+          <li>"Post a team note saying hello" (same-origin frame inside a cross-origin frame)</li>
+        </ul>
+      </div>
+
+      <p id="sites"></p>
+    </div>
+    <script>
+      document.getElementById('sites').textContent =
+        'Sites: main ' + TEST_SITES.main + ' · app ' + TEST_SITES.app + ' · widget ' + TEST_SITES.widget;
+    </script>
+  </body>
+</html>

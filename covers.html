@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Covered elements gallery (test)</title>
+    <script src="config.js"></script>
+    <script src="log.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #172b4d; }
+      #sticky { position: sticky; top: 0; height: 64px; background: #0747a6; color: #fff; display: flex; align-items: center; padding: 0 20px; gap: 16px; z-index: 50; }
+      #sticky button { background: #fff; border: 0; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+      .page { max-width: 900px; margin: 0 auto; padding: 20px; }
+      .case { border: 1px solid #dfe1e6; border-radius: 6px; padding: 16px; margin-bottom: 20px; position: relative; }
+      .case h2 { font-size: 15px; margin: 0 0 4px; }
+      .case .note { color: #5e6c84; font-size: 12px; margin: 0 0 12px; }
+      button.target { padding: 8px 14px; border: 1px solid #0052cc; color: #0052cc; background: #fff; border-radius: 4px; cursor: pointer; font: inherit; }
+      .stage { position: relative; display: inline-block; }
+      .layer { position: absolute; inset: -6px; }
+      .floating { position: relative; width: 300px; }
+      .floating input { width: 100%; padding: 18px 10px 6px; border: 1px solid #c1c7d0; border-radius: 4px; font: inherit; }
+      .floating span { position: absolute; left: 10px; top: 12px; color: #5e6c84; background: #fff; padding: 0 2px; }
+      .tooltip { position: absolute; left: 40px; top: 6px; background: #172b4d; color: #fff; padding: 6px 10px; border-radius: 4px; font-size: 12px; white-space: nowrap; }
+      #modal-backdrop { position: absolute; inset: 0; background: rgba(9,30,66,.45); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+      #modal-backdrop .box { background: #fff; padding: 12px 16px; border-radius: 6px; }
+      .own-child { position: relative; display: inline-block; padding: 0; border: 1px solid #c1c7d0; border-radius: 4px; cursor: pointer; }
+      .own-child > div { padding: 10px 16px; }
+      .filler { height: 900px; background: repeating-linear-gradient(#fff, #fff 40px, #f4f5f7 40px, #f4f5f7 80px); border-radius: 6px; padding: 12px; color: #5e6c84; }
+    </style>
+  </head>
+  <body>
+    <div id="sticky">
+      <strong>Sticky header</strong>
+      <button onclick="testLog('sticky header: Help')">Help</button>
+      <span style="flex:1"></span>
+      <a href="index.html" style="color:#fff">All test pages</a>
+    </div>
+    <div class="page">
+      <h1>Covered elements</h1>
+      <p>Each box has one button the agent should be able to find and press. Every click is listed in the log at the bottom right.</p>
+
+      <div class="case" id="case-empty-layer">
+        <h2>1. Empty transparent layer, no handler</h2>
+        <p class="note">An invisible div lies over the button. It has no click handler, so clicks on the button's spot go nowhere.</p>
+        <div class="stage">
+          <button class="target" onclick="testLog('pressed: Save draft')">Save draft</button>
+          <div class="layer" data-what="empty layer"></div>
+        </div>
+      </div>
+
+      <div class="case" id="case-handler-layer">
+        <h2>2. Layer that takes the click (Atlassian style)</h2>
+        <p class="note">The label is drawn under an invisible layer that has the click handler. Clicking the spot works.</p>
+        <div class="stage">
+          <span class="target" style="display:inline-block;padding:8px 14px;border:1px solid #c1c7d0;border-radius:4px">Open project settings</span>
+          <div class="layer" style="cursor:pointer" onclick="testLog('pressed: Open project settings (through the layer)')"></div>
+        </div>
+      </div>
+
+      <div class="case" id="case-pointer-none">
+        <h2>3. Overlay with pointer-events: none</h2>
+        <p class="note">A tinted overlay covers the button visually, but clicks pass through it.</p>
+        <div class="stage">
+          <button class="target" onclick="testLog('pressed: Publish')">Publish</button>
+          <div class="layer" style="pointer-events:none;background:rgba(255,171,0,.35)"></div>
+        </div>
+      </div>
+
+      <div class="case" id="case-floating-label">
+        <h2>4. Floating label over an input</h2>
+        <p class="note">The label text sits on top of the input. Clicking the label text does not focus the input.</p>
+        <div class="floating">
+          <input id="email" type="text" aria-label="Email address" oninput="testLog('typed in Email address: ' + this.value)" />
+          <span>Email address</span>
+        </div>
+      </div>
+
+      <div class="case" id="case-tooltip">
+        <h2>5. Tooltip left open</h2>
+        <p class="note">A tooltip from an earlier hover was left open and covers the right part of the button.</p>
+        <div class="stage">
+          <button class="target" style="width:220px" onclick="testLog('pressed: Download report')">Download report</button>
+          <div class="tooltip" role="tooltip">Last generated 2 hours ago</div>
+        </div>
+      </div>
+
+      <div class="case" id="case-modal">
+        <h2>6. Modal backdrop</h2>
+        <p class="note">A modal is open over this box. "Delete space" is under the backdrop; close the modal first.</p>
+        <button class="target" onclick="testLog('pressed: Delete space')">Delete space</button>
+        <button class="target" onclick="testLog('pressed: Rename space')">Rename space</button>
+        <div id="modal-backdrop">
+          <div class="box">
+            Unsaved changes.
+            <button onclick="document.getElementById('modal-backdrop').hidden = true; testLog('closed the modal')">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="case" id="case-own-child">
+        <h2>7. Wrapper covered by its own child</h2>
+        <p class="note">The clickable wrapper is fully covered by its child; the click still reaches the wrapper.</p>
+        <div class="own-child" role="button" aria-label="Add teammate" onclick="testLog('pressed: Add teammate')">
+          <div>+ Add teammate</div>
+        </div>
+      </div>
+
+      <div class="case" id="case-sticky">
+        <h2>8. Sticky header covering content</h2>
+        <p class="note">Scroll so that "Archive" is just under the blue sticky header at the top. It is then covered by the header.</p>
+        <div class="filler">
+          Scroll area…
+          <div style="height:400px"></div>
+          <button class="target" onclick="testLog('pressed: Archive')">Archive</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

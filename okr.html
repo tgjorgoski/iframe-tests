@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PS Tech Comms - Board - Jira (test)</title>
+    <script src="config.js"></script>
+    <script src="log.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #172b4d; }
+      header { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #dfe1e6; }
+      header .logo { font-weight: 700; color: #0052cc; }
+      header input { width: 360px; padding: 6px 10px; border: 1px solid #c1c7d0; border-radius: 4px; margin-left: 120px; }
+      header button { border: 0; background: none; padding: 6px; cursor: pointer; }
+      #switcher { position: absolute; top: 52px; left: 12px; width: 240px; background: #fff; border: 1px solid #dfe1e6; border-radius: 6px; box-shadow: 0 8px 16px rgba(9,30,66,.25); padding: 8px 0; z-index: 30; }
+      #switcher a { display: block; padding: 6px 16px; color: inherit; text-decoration: none; }
+      #switcher a:hover { background: #f4f5f7; }
+      .layout { display: flex; height: calc(100vh - 56px); }
+      nav { width: 232px; flex: none; border-right: 1px solid #dfe1e6; padding: 8px; position: relative; overflow: auto; }
+      .nav-item { position: relative; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 4px; color: inherit; text-decoration: none; }
+      .nav-item:hover { background: #f4f5f7; }
+      .nav-section { margin: 14px 10px 4px; font-size: 11px; font-weight: 600; color: #5e6c84; }
+      /* Atlassian-style: the item's label is drawn below an invisible layer that takes the clicks. */
+      .nav-hit { position: absolute; inset: 0; border-radius: 4px; cursor: pointer; }
+      #apps-flyout { position: absolute; left: 236px; top: 96px; width: 240px; background: #fff; border: 1px solid #dfe1e6; border-radius: 6px; box-shadow: 0 8px 16px rgba(9,30,66,.25); padding: 8px 0; z-index: 20; }
+      #apps-flyout h3 { margin: 4px 16px 8px; font-size: 12px; color: #5e6c84; }
+      #apps-flyout a { display: block; padding: 6px 16px; color: inherit; text-decoration: none; }
+      #apps-flyout a:hover { background: #f4f5f7; }
+      main { flex: 1; min-width: 0; padding: 16px 20px; overflow: auto; position: relative; }
+      .tabs { display: flex; gap: 16px; border-bottom: 1px solid #dfe1e6; margin-bottom: 16px; }
+      .tabs a { padding: 8px 0; color: inherit; text-decoration: none; }
+      .tabs a.current { border-bottom: 2px solid #0052cc; color: #0052cc; }
+      .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .column { background: #f4f5f7; border-radius: 6px; padding: 8px; min-height: 260px; }
+      .card { background: #fff; border-radius: 4px; padding: 8px; margin-bottom: 8px; box-shadow: 0 1px 1px rgba(9,30,66,.25); }
+      #app-frame { width: 100%; height: calc(100vh - 140px); border: 0; display: block; }
+      #cookies { position: fixed; top: 64px; right: 24px; width: 420px; background: #fffae6; border: 1px solid #ff991f; border-radius: 6px; padding: 12px 14px; box-shadow: 0 4px 12px rgba(9,30,66,.2); z-index: 40; }
+      #cookies p { margin: 0 0 8px; }
+      #cookies button { margin-right: 8px; padding: 6px 12px; border: 0; border-radius: 4px; cursor: pointer; }
+      #cookies .accept { background: #0052cc; color: #fff; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="switch-apps" aria-label="Switch sites or apps" onclick="toggle('switcher')">▦</button>
+      <span class="logo">Jira</span>
+      <input id="search" type="search" placeholder="Search" aria-label="Search" />
+      <button aria-label="Notifications">🔔</button>
+      <button aria-label="Your profile">TG</button>
+    </header>
+    <div id="switcher" hidden>
+      <a href="#" onclick="testLog('switcher: Home'); return false">Home</a>
+      <a href="#" onclick="testLog('switcher: Jira'); return false">Jira</a>
+      <a href="#" onclick="testLog('switcher: Goals'); return false">Goals</a>
+      <a href="#" onclick="testLog('switcher: Teams'); return false">Teams</a>
+    </div>
+
+    <div class="layout">
+      <nav aria-label="Sidebar">
+        <a class="nav-item" href="#" onclick="testLog('sidebar: For you'); return false">For you</a>
+        <a class="nav-item" href="#" onclick="testLog('sidebar: Recent'); return false">Recent</a>
+        <a class="nav-item" href="#" onclick="testLog('sidebar: Starred'); return false">Starred</a>
+        <div class="nav-item">
+          <span>Apps</span>
+          <div class="nav-hit" onclick="toggle('apps-flyout'); testLog('sidebar: Apps (opened the apps menu)')"></div>
+        </div>
+        <div class="nav-section">Spaces</div>
+        <a class="nav-item" href="#" onclick="showBoard(); return false">PS Tech Comms</a>
+        <a class="nav-item" href="#" onclick="testLog('sidebar: More spaces'); return false">More spaces</a>
+        <div class="nav-section">Filters</div>
+        <a class="nav-item" href="#" onclick="testLog('sidebar: My open work items'); return false">My open work items</a>
+        <a class="nav-item" href="#" onclick="testLog('sidebar: Goals'); return false">Goals</a>
+      </nav>
+
+      <div id="apps-flyout" hidden>
+        <h3>Apps</h3>
+        <a href="#okr" onclick="showOkr(); return false">OKRs for Jira</a>
+        <a href="#" onclick="testLog('apps: JQL Search Extensions'); return false">JQL Search Extensions</a>
+        <a href="#" onclick="testLog('apps: Explore more apps'); return false">Explore more apps</a>
+      </div>
+
+      <main>
+        <section id="board">
+          <h1>PS Tech Comms</h1>
+          <div class="tabs">
+            <a href="#">Summary</a><a href="#">Backlog</a><a class="current" href="#">Board</a><a href="#">Timeline</a>
+          </div>
+          <div class="board">
+            <div class="column"><strong>To do</strong><div class="card">Update release notes</div><div class="card">Review onboarding guide</div></div>
+            <div class="column"><strong>In progress</strong><div class="card">Rewrite API reference</div></div>
+            <div class="column"><strong>Done</strong><div class="card">Fix broken screenshots</div></div>
+          </div>
+        </section>
+        <section id="okr" hidden>
+          <iframe id="app-frame" title="OKR app"></iframe>
+        </section>
+      </main>
+    </div>
+
+    <div id="cookies" role="region" aria-label="Atlassian cookies and tracking notice">
+      <p>We use cookies to give you a better experience. Some are optional.</p>
+      <button class="accept" onclick="document.getElementById('cookies').hidden = true; testLog('cookies accepted')">Accept all</button>
+      <button onclick="document.getElementById('cookies').hidden = true; testLog('cookies: only required')">Only required</button>
+    </div>
+
+    <script>
+      function toggle(id) {
+        var el = document.getElementById(id);
+        el.hidden = !el.hidden;
+      }
+      function showOkr() {
+        document.getElementById('apps-flyout').hidden = true;
+        document.getElementById('board').hidden = true;
+        document.getElementById('okr').hidden = false;
+        var frame = document.getElementById('app-frame');
+        if (!frame.src) frame.src = TEST_SITES.app + '/okr-app.html';
+        document.title = 'OKR - Jira (test)';
+        testLog('opened OKRs for Jira');
+      }
+      function showBoard() {
+        document.getElementById('okr').hidden = true;
+        document.getElementById('board').hidden = false;
+        document.title = 'PS Tech Comms - Board - Jira (test)';
+      }
+      if (location.hash === '#okr') showOkr();
+    </script>
+  </body>
+</html>
