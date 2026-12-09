@@ -76,17 +76,17 @@
 
     <script>
       var html = '';
-      for (var i = 1; i <= 40; i++) {
+      for (var i = 1; i <= 100; i++) {
         html += '<div class="row"><span>Task ' + i + '</span><button onclick="testLog(\'pressed: Edit task ' + i + '\')">Edit task ' + i + '</button></div>';
       }
       document.getElementById('tasks').innerHTML = html;
       html = '';
-      for (var c = 1; c <= 12; c++) {
+      for (var c = 1; c <= 30; c++) {
         html += '<div class="card"><strong>Card ' + c + '</strong><br /><button onclick="document.getElementById(\'detail\').textContent = \'Card ' + c + ' picked\'; testLog(\'pressed: Open card ' + c + '\')">Open card ' + c + '</button></div>';
       }
       document.getElementById('cards').innerHTML = html;
       html = '';
-      for (var m = 1; m <= 60; m++) {
+      for (var m = 1; m <= 200; m++) {
         html += '<div class="item"><span>Message ' + m + ' from the team</span><button onclick="testLog(\'pressed: Reply to message ' + m + '\')">Reply to message ' + m + '</button></div>';
       }
       document.getElementById('feed').innerHTML = html;
