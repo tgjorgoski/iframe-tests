@@ -34,7 +34,10 @@
       .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
       .column { background: #f4f5f7; border-radius: 6px; padding: 8px; min-height: 260px; }
       .card { background: #fff; border-radius: 4px; padding: 8px; margin-bottom: 8px; box-shadow: 0 1px 1px rgba(9,30,66,.25); }
-      #app-frame { width: 100%; height: calc(100vh - 140px); border: 0; display: block; }
+      /* The app fills the rest of the window, as Jira's apps do: its own scrolling is the page's. */
+      main.app { padding: 0; overflow: hidden; }
+      #okr { height: 100%; }
+      #app-frame { width: 100%; height: 100%; border: 0; display: block; }
       #cookies { position: fixed; top: 64px; right: 24px; width: 420px; background: #fffae6; border: 1px solid #ff991f; border-radius: 6px; padding: 12px 14px; box-shadow: 0 4px 12px rgba(9,30,66,.2); z-index: 40; }
       #cookies p { margin: 0 0 8px; }
       #cookies button { margin-right: 8px; padding: 6px 12px; border: 0; border-radius: 4px; cursor: pointer; }
@@ -114,6 +117,7 @@
         document.getElementById('apps-flyout').hidden = true;
         document.getElementById('board').hidden = true;
         document.getElementById('okr').hidden = false;
+        document.querySelector('main').classList.add('app');
         var frame = document.getElementById('app-frame');
         if (!frame.src) frame.src = TEST_SITES.app + '/okr-app.html';
         document.title = 'OKR - Jira (test)';
@@ -122,6 +126,7 @@
       function showBoard() {
         document.getElementById('okr').hidden = true;
         document.getElementById('board').hidden = false;
+        document.querySelector('main').classList.remove('app');
         document.title = 'PS Tech Comms - Board - Jira (test)';
       }
       if (location.hash === '#okr') showOkr();

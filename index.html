@@ -29,7 +29,7 @@
           <li>"Accept the cookies" (the banner covers the app's toolbar)</li>
           <li>"Expand O-1, then O-2, and show the progress of KR-2"</li>
           <li>"Scroll the table right and show the Linked issues column"</li>
-          <li>"Show O-35 in the table" (far down, inside the iframe)</li>
+          <li>"Show O-35 in the table" (far down, inside the iframe; the app fills the window, so its rows below are not hidden)</li>
           <li>"Create an objective with Manual progress tracking, then cancel and confirm leaving"</li>
           <li>"Choose Q1 2027 as the period" and "Export to CSV from the ⋮ menu"</li>
         </ul>
@@ -61,6 +61,18 @@
           <li>"Test the rule" (native alert inside the cross-origin frame)</li>
           <li>"Open Advanced options" (needs a scroll inside the frame)</li>
           <li>"Save a rule in Escalation rules" (frame far down the page)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><a href="scrolling.html">Scrolling areas</a></h2>
+        Boxes on the page that scroll or clip on their own: what they hide is marked NOMS in the page content.
+        <ul>
+          <li>"Edit task 30" (scrolled out of the list; the page continues below it)</li>
+          <li>"Save all tasks" (right below the list, under rows the list hides)</li>
+          <li>"Open card 10" (past the right edge of a sideways row of cards)</li>
+          <li>"Open the full changelog" (cut off by overflow: hidden; press Show more first)</li>
+          <li>"Reply to message 45" (a feed filling the bottom of the window: not hidden, just below the screen)</li>
         </ul>
       </div>
 
